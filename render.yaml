@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: glaucoma-ai-backend
+    env: docker
+    region: oregon
+    # Important: Free tier (512MB) will crash due to PyTorch/YOLO size.
+    # You MUST select a tier with at least 2GB-4GB RAM (Starter/Standard).
+    plan: standard 
+    dockerCommand: "uvicorn api:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /docs
+    envVars:
+      - key: PORT
+        value: 8000

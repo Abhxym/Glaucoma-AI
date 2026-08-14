@@ -1,0 +1,33 @@
+# Environments
+.env
+.venv/
+env/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Models & Weights
+*.pt
+*.pth
+*.pth.tar
+checkpoints/
+
+# Data & Output
+final_dataset/
+data/
+glaucoma_export/
+glaucoma_export.zip
+test_outputs/
+predictions/
+
+# Frontend (Next.js)
+frontend/.next/
+frontend/node_modules/
+frontend/out/
+frontend/build/
+frontend/.vercel/
+
+# System
+.DS_Store
+Thumbs.db

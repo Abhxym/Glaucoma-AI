@@ -1,0 +1,55 @@
+data:
+  image_size: 256
+  labeled_dir: final_dataset/train
+  unlabeled_dir: data/unlabeled
+  processed_dir: data/processed
+  num_labeled: 100
+  num_unlabeled: 5000
+
+yolo:
+  model: yolov8n.pt
+  epochs: 50
+  imgsz: 640
+  conf_threshold: 0.5
+  weights_path: checkpoints/yolo_disc.pt
+
+ssl:
+  method: dino          # dino or simclr
+  encoder: resnet50
+  epochs: 100
+  batch_size: 64
+  lr: 3.0e-4
+  out_dim: 256
+  weights_path: checkpoints/ssl_encoder.pt
+
+unetpp:
+  encoder: resnet50
+  in_channels: 3
+  num_classes: 2        # OC + OD
+  epochs: 50
+  batch_size: 8
+  lr: 1.0e-4
+  weights_path: checkpoints/unetpp.pt
+
+semi_supervised:
+  cycles: 3
+  confidence_threshold: 0.85
+  pseudo_batch_size: 16
+  epochs_per_cycle: 20
+
+classifier:
+  input_features: 5
+  hidden_dim: 64
+  epochs: 30
+  lr: 1.0e-3
+  weights_path: checkpoints/classifier.pt
+
+deep_classifier:
+  weights_path: checkpoints/deep_classifier.pt
+
+meta_classifier:
+  weights_path: checkpoints/meta_classifier.json
+
+
+vcdr:
+  glaucoma_threshold: 0.65
